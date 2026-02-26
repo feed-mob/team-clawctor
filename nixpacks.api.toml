@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["bun"]
+
+[phases.install]
+cmds = ["bun install"]
+
+[phases.build]
+cmds = ["cd packages/db && bun prisma generate"]
+
+[start]
+cmd = "cd packages/db && bun prisma migrate deploy && cd /app/packages/api && bun src/index.ts"
